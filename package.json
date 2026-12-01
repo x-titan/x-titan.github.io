@@ -1,50 +1,47 @@
 {
-  "name": "my-site",
-  "version": "0.1.0",
-  "private": true,
+  "name": "x-titan.github.io",
+  "version": "0.0.0",
+  "description": "Personal website for Aset Telmanov (x-titan), hosted on GitHub Pages.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "homepage": "https://github.com/x-titan/x-titan.github.io#readme",
+  "bugs": {
+    "url": "https://github.com/x-titan/x-titan.github.io/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/x-titan/x-titan.github.io.git"
+  },
+  "license": "MIT",
+  "author": "Aset Telmanov",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "node dist",
+    "build": "tsc && tsup && ts-add-js-extension --dir=dist",
+    "dev": "nodemon",
+    "test": "vitest run",
+    "start:tsx": "tsx src",
+    "build:tsup": "tsup",
+    "build:tsup-esm": "tsup src/index.ts --format esm",
+    "test:watch": "vitest",
+    "test:coverage": "vitest --coverage",
+    "cargo-watch": "cargo watch -x run"
   },
   "dependencies": {
-    "@base-ui/react": "latest",
-    "@shadcn/react": "^0.2.1",
-    "@vercel/analytics": "1.3.1",
-    "class-variance-authority": "latest",
-    "clsx": "^2.1.1",
-    "cmdk": "^1.1.1",
-    "date-fns": "4.1.0",
-    "embla-carousel-react": "8.5.1",
-    "input-otp": "1.4.1",
-    "lucide-react": "latest",
-    "next": "16.2.10",
-    "next-themes": "latest",
-    "react": "19.2.4",
-    "react-day-picker": "^10.0.1",
-    "react-dom": "19.2.4",
-    "react-resizable-panels": "^2.1.7",
-    "recharts": "^3.8.0",
-    "shadcn": "^4.13.1",
-    "sonner": "^2.0.7",
-    "tailwind-merge": "^3.6.0",
-    "tw-animate-css": "latest",
-    "vaul": "^1.1.2"
+    "dotenv": "^17",
+    "pino": "^10",
+    "pino-pretty": "^13"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.10",
-    "postcss": ">=8.5.10",
-    "prettier": "^3.8.1",
-    "prettier-plugin-tailwindcss": "^0.7.2",
-    "tailwindcss": "^4",
-    "tw-animate-css": "^1.3.4",
-    "typescript": "^5"
+    "nodemon": "^3",
+    "prettier": "^3",
+    "ts-add-js-extension": "^1",
+    "tsup": "^8",
+    "tsx": "^4",
+    "typescript": "^5",
+    "vitest": "^4"
   }
 }
