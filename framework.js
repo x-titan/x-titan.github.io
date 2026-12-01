@@ -33,18 +33,17 @@ export default class Fetcher {
 
   get origin() { return this.#url.origin }
 
-  get status(){
-    if(this.#controller?.signal.aborted)
-      return "aborted"
-    if(this.#promise) 
-      return "proceeding"
-    return "idle"
+  get status() {
+    if (this.#controller?.signal.aborted)
+      return "aborted" // last request was aborted
+    if (this.#promise)
+      return "pending" // waiting for a response
+    return "idle" // last request resolved successfully
   }
 
   abort(reason) {
     if (this.#controller)
       this.#controller.abort(reason)
-    this.#controller = null
   }
 
   /**
@@ -55,7 +54,7 @@ export default class Fetcher {
     if (url.origin !== this.#url.origin)
       throw new Error("Unexpected external link caught: " + url.origin)
 
-    this.abort()
+    this.abort() // abort previous pending request
 
     const controller = new AbortController()
     const promise = fetch(url, {
@@ -63,6 +62,7 @@ export default class Fetcher {
       signal: controller.signal,
     })
 
+    // store controller and promise for the new request
     this.#controller = controller
     this.#promise = promise
 
@@ -78,18 +78,25 @@ export default class Fetcher {
       const response = await promise
 
       if (response.status === 404)
-        throw new Error("The page " + url.pathname + " not fount")
+        throw new Error("The page " + new URL(response.url).pathname + " not found")
       if (!response.ok)
         throw new Error("HTTP " + response.status + " " + response.statusText)
 
-      return await response.text()
+      const text = await response.text()
+
+      if(signal.aborted)
+        return // catch AbortSignal
+      return text
     } catch (error) {
-      if(signal.aborted) return // catch AbortSignal
+      if (signal.aborted) return // catch AbortSignal
       throw error
     } finally {
-      // if the current Proceed `promise` is a latest then clear
-      if(signal === this.#controller.signal){
-        this.#promise = null
+      // if the current promise belongs to the latest request
+      if (signal === this.#controller?.signal) {
+        this.#promise = null // clear only if the latest request is anyway finished
+        if (!signal.aborted) {
+          this.#controller = null // clear only if the latest request is not aborted
+        }
       }
     }
   }
